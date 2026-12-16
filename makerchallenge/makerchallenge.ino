@@ -1,17 +1,48 @@
+#include "ESP32Servo.h"
+
+Servo converyerServo;
+Servo peanutwheelServo;
+bool endoftrackreached = 0;
+
 // Pin Setup
 #define LED_ONBOARD 2
+#define SERVO_CONTROL_PEANUT_WHEEL 10
+#define SERVO_CONTROL_CONVEYER 11
 
+// === STARTUP ====
 void setup() {
   // Setup of Pin Modes
   pinMode(LED_ONBOARD,OUTPUT);
   startupBlink();
+
+  // init Converyer-Servo
+  ESP32PWM::allocateTimer(0);
+  ESP32PWM::allocateTimer(1);
+  ESP32PWM::allocateTimer(2);
+  ESP32PWM::allocateTimer(3);
+  peanutwheelServo.setPeriodHertz(50);    // standard 50 hz servo
+  peanutwheelServo.attach(SERVO_CONTROL_PEANUT_WHEEL, 500, 2400);
+  converyerServo.setPeriodHertz(50);    // standard 50 hz servo
+  converyerServo.attach(SERVO_CONTROL_CONVEYER, 500, 2400);
 }
 
+// === OPERATIONAL ====
 void loop() {
-  // put your main code here, to run repeatedly:
+  for (pos = 0; pos <= 360; pos += 1) { // goes from 0 degrees to 180 degrees in steps of 1 degree
+    converyerServo.write(pos); // tell servo to go to position in variable 'pos'
+    delay(15);          // waits 15ms for the servo to reach the position
+  }
+
+  if(endoftrackreached){
+    for (pos = 0; pos <= 180; pos += 1) { // goes from 0 degrees to 180 degrees in steps of 1 degree
+      peanutwheelServo.write(pos); // tell servo to go to position in variable 'pos'
+      delay(15);          // waits 15ms for the servo to reach the position
+    }
+  }
 
 }
 
+// === FUNCTIONS ====
 void startupBlink () {
   digitalWrite(LED,HIGH);
   delay(500);
