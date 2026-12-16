@@ -1,4 +1,5 @@
 # MakerChallenge 2026 of EAH Jena
+Made by Dinesh, Naveen, Daeun and Tim at EAH Jena, Thüringen, Germany in december 2026.
 
 ## Description
 In a group of four we are building a Rube-Goldberg-Machine which activates a peanut dispenser.
